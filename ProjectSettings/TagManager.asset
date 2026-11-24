@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Cube
   - Bala
+  - Door
   layers:
   - Default
   - TransparentFX

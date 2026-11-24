@@ -68,6 +68,11 @@ public class RayosControlador : MonoBehaviour
             {
                 Destroy(hit.collider.gameObject);
             }
+
+            if (hit.collider.gameObject.tag == "Door")
+            {
+                hit.collider.gameObject.GetComponentInParent<DoorScript>().Interactuar();
+            }
         }
     }
 }
