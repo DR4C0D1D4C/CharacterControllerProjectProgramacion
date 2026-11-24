@@ -13,9 +13,17 @@ public class ControladorJugador : MonoBehaviour
     [SerializeField] private float alturaSalto = 1.5f;
     [SerializeField] private float gravedad = -20f;
 
+    [Header("Camara")]
+    [SerializeField] private float sensibilidadMouse = 0.3f;
+    [SerializeField] private Vector3 posicionTercera = new Vector3(0.65f, 0.15f, -3f);
+    [SerializeField] private Vector3 posicionApuntar = new Vector3(0.55f, 0.1f, -1.7f);
+    [SerializeField] private float suavizado = 10f;
+
     private float velocidadVertical;
 
-    private float inclinacion;
+    private float inclinacion = 0f;
+
+    private bool primeraPersona = false;
 
     //Componentes que vamos a manipular
     private CharacterController controlador;
@@ -35,7 +43,7 @@ public class ControladorJugador : MonoBehaviour
         mover = input.actions["Move"];
         saltar = input.actions["Jump"];
         mirar = input.actions["Look"];
-        apuntar = input.actions["Point"];
+        apuntar = input.actions["Aim"];
         cambiarVista = input.actions["Changeview"];
 
         //Bloqueamos el cursor
@@ -46,6 +54,12 @@ public class ControladorJugador : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (cambiarVista.WasPressedThisFrame())
+        {
+            primeraPersona = !primeraPersona;
+            modelo.SetActive(!primeraPersona);
+        }
+
         GirarCamara();
         MoverPersonaje();
         ActualizarCamara();
@@ -57,10 +71,10 @@ public class ControladorJugador : MonoBehaviour
         Vector2 deltaMouse = mirar.ReadValue<Vector2>();
 
         //2. Rotamos el gameobject (jugador) en el eje Y
-        transform.Rotate(Vector3.up * deltaMouse.x);
+        transform.Rotate(Vector3.up * deltaMouse.x * sensibilidadMouse);
 
         //3. Obtenemos la inclinacion de la camara segun el desplazamiento del raton en Y
-        inclinacion -= deltaMouse.y;
+        inclinacion -= deltaMouse.y * sensibilidadMouse;
 
         //4. Limitamos el angulo de inclinacion
         inclinacion = Mathf.Clamp(inclinacion, -80f, 80f);
@@ -100,6 +114,25 @@ public class ControladorJugador : MonoBehaviour
 
     void ActualizarCamara()
     {
+        //1. Destino de la camara
+        Vector3 destino = Vector3.zero;
 
+        //Cambia segun FPS y TPS
+        if (!primeraPersona)
+        {
+            //Posicion de tercera definida
+            destino = posicionTercera;
+        }
+
+        //Interpolamos entre donde esta ahora y donde estara
+        camara.transform.localPosition = Vector3.Lerp(camara.transform.localPosition, destino, suavizado * Time.deltaTime);
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (hit.gameObject.tag == "Cube")
+        {
+            Destroy(hit.gameObject);
+        }
     }
 }
