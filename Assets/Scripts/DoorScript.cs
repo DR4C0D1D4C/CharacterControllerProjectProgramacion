@@ -4,55 +4,33 @@ using UnityEngine;
 
 public class DoorScript : MonoBehaviour
 {
-    [SerializeField] private float anguloApertura = 90f;
-    [SerializeField] private float velocidadGiro = 120f;
+    [Header("Referencias")]
+    [SerializeField] private GameObject[] buttons;
 
-    private bool abierta = false;
-    private Quaternion rotacionCerrada;
-    private Quaternion rotacionObjetivo;
-    private bool cooldown = false;
+    private Animator anim;
+    private int totalButtons;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        rotacionCerrada = transform.localRotation;
-        rotacionObjetivo = rotacionCerrada;
+        anim = GetComponent<Animator>();
+        totalButtons = buttons.Length;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ButtonPressed()
     {
-        transform.localRotation = Quaternion.RotateTowards(
-            transform.localRotation,
-            rotacionObjetivo,
-            velocidadGiro * Time.deltaTime
-            );
-    }
-
-    IEnumerator CambiarEstado()
-    {
-        rotacionObjetivo = abierta ? rotacionCerrada * Quaternion.Euler(0, anguloApertura, 0) : rotacionCerrada;
-
-        yield return new WaitForSeconds(2f);
-
-        cooldown = false;
-    }
-
-    public void Interactuar()
-    {
-        if (!cooldown)
+        int buttonsPressed = 0;
+        for (int i = 0; i < totalButtons; i++)
         {
-            if (!abierta)
-            {
-                Debug.Log("Abriendo");
-            }
-            else
-            {
-                Debug.Log("Cerrando");
-            }
-            cooldown = true;
-            abierta = !abierta;
-            StartCoroutine(nameof(CambiarEstado));
+            if (buttons[i].GetComponent<ButtonScript>().IsPressed())
+                buttonsPressed++;
         }
+
+        if (buttonsPressed == totalButtons)
+            OpenDoor();
+    }
+
+    private void OpenDoor()
+    {
+        anim.Play("Open");
     }
 }

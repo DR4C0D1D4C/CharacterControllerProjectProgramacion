@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 865443194827904257}
   - component: {fileID: 7502729853867821321}
   - component: {fileID: 1187057584445464198}
+  - component: {fileID: 6251420853008026864}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Bala
@@ -139,4 +140,16 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
+--- !u!114 &6251420853008026864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3122802381633960904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13916e326e1e0a042b481380eded3a77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletScript

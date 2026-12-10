@@ -127,12 +127,4 @@ public class ControladorJugador : MonoBehaviour
         //Interpolamos entre donde esta ahora y donde estara
         camara.transform.localPosition = Vector3.Lerp(camara.transform.localPosition, destino, suavizado * Time.deltaTime);
     }
-
-    private void OnControllerColliderHit(ControllerColliderHit hit)
-    {
-        if (hit.gameObject.tag == "Cube")
-        {
-            Destroy(hit.gameObject);
-        }
-    }
 }

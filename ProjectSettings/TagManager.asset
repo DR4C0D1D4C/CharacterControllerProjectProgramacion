@@ -7,6 +7,8 @@ TagManager:
   - Cube
   - Bala
   - Door
+  - Button
+  - FinishButton
   layers:
   - Default
   - TransparentFX
