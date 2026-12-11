@@ -26,6 +26,11 @@ public class RayosControlador : MonoBehaviour
         {
             Disparar();
         }
+
+        if (interactuar.WasPressedThisFrame())
+        {
+            Interactuar();
+        }
     }
 
     private void Disparar()

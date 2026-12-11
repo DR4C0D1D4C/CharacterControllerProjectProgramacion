@@ -1,9 +1,22 @@
+using TMPro;
 using UnityEngine;
 
 public class FinishButtonScript : MonoBehaviour
 {
+    [Header("Referencias")]
+    [SerializeField] private GameObject textGameObject;
+
+    private bool isOver = false;
+
     public void Interact()
     {
-        Debug.Log("Game Over\nYou completed the puzzle rooms");
+        if (!isOver)
+        {
+            textGameObject.SetActive(true);
+            textGameObject.GetComponent<TMP_Text>().text = "Game Over\n\nYou completed the puzzle rooms";
+
+            isOver = true;
+        }
+
     }
 }
